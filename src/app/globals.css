@@ -25,6 +25,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Container principal */
 .radial {
   position: relative;
   width: 100vw;
@@ -32,42 +33,34 @@ body {
   overflow: hidden;
 }
 
-.radial.transitioning .slice {
-  opacity: 0;
-  transform: scale(0.95);
-}
-
-.radial.transitioning .slice:hover,
-.radial.transitioning .slice.active {
-  opacity: 1;
-  transform: scale(1);
-  transition-delay: 0ms;
-}
-
-.radial.fullscreen .slice {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* commun */
+/* État commun des slices */
 .slice {
   position: absolute;
   inset: 0;
+  opacity: 1;
+  transform: scale(1);
   transition:
-    clip-path 0.6s ease,
-    opacity 0.4s ease,
-    transform 0.6s ease;
-
+    clip-path 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   transition-delay: calc(var(--i) * 80ms);
+  will-change: clip-path, opacity, transform;
 }
 
 .slice img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* chaque triangle */
+/* Hover sur les slices */
+.slice:hover img {
+  transform: scale(1.08);
+}
+
+/* Définition des triangles (clip-path) */
 .slice-0 {
   clip-path: polygon(50% 50%, 100% 0%, 50% 0%);
 }
@@ -93,46 +86,63 @@ body {
   clip-path: polygon(50% 50%, 50% 0%, 0% 0%);
 }
 
-.slice:hover img {
-  transform: scale(1.05);
-  transition: transform 0.4s ease;
+/* Phase de transition (quand on clique) */
+.radial.transitioning .slice {
+  opacity: 0.3;
+  transform: scale(0.96);
+  /* transition-delay: calc(var(--i) * 60ms); */
 }
 
+/* La slice cliquée reste visible pendant la transition */
+.radial.transitioning .slice:hover,
+.radial.transitioning .slice.active {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 0ms;
+}
+
+/* Mode fullscreen : masquer toutes les slices sauf l'active */
+.radial.fullscreen .slice {
+  opacity: 0;
+}
+
+/* La slice active en fullscreen */
 .slice.active {
   opacity: 1 !important;
   pointer-events: auto;
-  /* z-index: 20; */
-  clip-path: none;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  transform: scale(1);
+  z-index: 20;
+  transition-delay: 0ms;
 }
 
 .slice.active img {
-  width: 100vw;
-  height: 100vh;
+  transform: scale(1);
 }
 
-/* cercle central */
+/* Cercle central */
 .center-circle {
-  position: absolute;
-  inset: 50%;
-  width: 160px;
-  height: 160px;
-  transform: translate(-50%, -50%);
-  background: beige;
-  border-radius: 50%;
-  z-index: 10;
-  padding: 100px;
-}
-
-/* second cercle */
-.second-circle {
   position: absolute;
   top: 50%;
   left: 50%;
   width: 160px;
   height: 160px;
   transform: translate(-50%, -50%);
-  background: white;
+  background: transparent;
+  border: 2px solid white;
   border-radius: 50%;
   z-index: 30;
-  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 1.125rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.center-circle:hover {
+  background: white;
+  color: black;
+  transform: translate(-50%, -50%) scale(1.05);
 }
