@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React from "react";
 
 function RadialImg({
@@ -34,17 +35,16 @@ function RadialImg({
             setTimeout(() => {
               setActiveIndex(i);
               setIsTransitioning(false);
-            }, 600);
+            }, 700);
           }}
         >
-          <img src={src} alt="" />
+          <img src={src} alt="slice" />
         </div>
       ))}
-      <div
-        className="center-circle"
-        onMouseEnter={() => setActiveIndex(null)}
-      />
-      <div className="second-circle" />
+      <div className="center-circle" onMouseEnter={() => setActiveIndex(null)}>
+        Reset
+      </div>
+      {/* <div className="second-circle" /> */}
     </section>
   );
 }
